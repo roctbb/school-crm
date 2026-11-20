@@ -1,3 +1,5 @@
+import os
+
 from flask_limiter.util import get_remote_address
 from application.mail_delivery import TimeoutMail
 from flask_sqlalchemy import SQLAlchemy
@@ -15,4 +17,5 @@ celery = Celery(
     result_expires=600,
     include=["application.tasks"]  # Модуль с задачами
 )
+celery.conf.task_default_queue = os.getenv("CELERY_QUEUE", "school_crm")
 limiter = Limiter(get_remote_address)
