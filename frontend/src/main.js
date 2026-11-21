@@ -8,6 +8,7 @@ import '@/assets/scss/custom-bootstrap.scss';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import "bootstrap-icons/font/bootstrap-icons.css";
 import '@/assets/styles.css';
+import '@/services/theme.js';
 import useMainStore from "@/stores/mainStore.js";
 import {APP_NAME} from "@/config/app.js";
 

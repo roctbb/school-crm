@@ -47,6 +47,7 @@
                 <VueDatePicker
                     v-else-if="attribute.type === 'date'"
                     v-model="localAttributes[attribute.code]"
+                    :dark="isDarkTheme"
                     :enable-time-picker="false"
                     :text-input="true"
                     :model-type="'format'"
@@ -127,10 +128,14 @@
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 import {hasTeacherAccess} from "@/utils/access.js";
+import {isDarkTheme} from "@/services/theme.js";
 import FileUploadField from "@/components/common/FileUploadField.vue"; // Стили для Vue3
 
 export default {
     name: "AttributesEditor",
+    setup() {
+        return {isDarkTheme};
+    },
     components: {
         FileUploadField,
         VueDatePicker,

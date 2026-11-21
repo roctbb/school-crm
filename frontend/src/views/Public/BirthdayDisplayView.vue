@@ -1,5 +1,5 @@
 <template>
-    <main class="birthday-screen">
+    <main class="birthday-screen" data-bs-theme="light">
         <div class="decoration decoration-one" aria-hidden="true"></div>
         <div class="decoration decoration-two" aria-hidden="true"></div>
         <header class="screen-header">

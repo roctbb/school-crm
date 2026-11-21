@@ -65,7 +65,7 @@ export default {
     flex: 0 0 auto;
     width: 2.25rem;
     height: 2.25rem;
-    color: var(--silaeder-primary-dark);
+    color: var(--bs-link-hover-color);
     border-radius: 50%;
     background: var(--silaeder-primary-soft);
 }

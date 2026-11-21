@@ -44,7 +44,7 @@
             <!-- Поиск и выпадающее меню группировки -->
             <div class="page-toolbar objects-toolbar mt-3">
                 <div class="input-group input-group-sm toolbar-search flex-grow-1">
-                    <span class="input-group-text bg-white text-muted" aria-hidden="true">
+                    <span class="input-group-text text-muted" aria-hidden="true">
                         <i class="bi bi-search"></i>
                     </span>
                     <input
@@ -164,7 +164,7 @@
                     <!-- Сам кружочек -->
                     <span
                         v-if="nonConfirmedObjects.length"
-                        class="position-absolute top-0 start-100 translate-middle p-1 bg-warning border border-light rounded-circle"
+                        class="position-absolute top-0 start-100 translate-middle p-1 bg-warning border rounded-circle"
                         style="width: 0.8rem; height: 0.8rem"
                     ></span>
                 </button>
@@ -755,7 +755,7 @@ export default {
 
 .grouping-menu .dropdown-item.active,
 .grouping-menu .dropdown-item:active {
-    color: var(--silaeder-primary-dark);
+    color: var(--bs-link-hover-color);
     background: var(--silaeder-primary-soft);
 }
 

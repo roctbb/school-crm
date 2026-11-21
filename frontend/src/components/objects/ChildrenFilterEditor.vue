@@ -294,7 +294,7 @@ export default {
 .scroll-container {
     max-height: 300px;
     overflow-y: auto;
-    border: 1px solid #ced4da;
+    border: 1px solid var(--silaeder-control-border);
     padding: 0.5rem;
     border-radius: 0.25rem;
 }

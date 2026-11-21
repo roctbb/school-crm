@@ -12,7 +12,7 @@
                 <div class="surface-card overflow-hidden">
                     <div class="p-3 border-bottom">
                         <div class="input-group">
-                            <span class="input-group-text bg-white text-muted"><i class="bi bi-search"></i></span>
+                            <span class="input-group-text text-muted"><i class="bi bi-search"></i></span>
                             <input
                                 v-model.trim="search"
                                 class="form-control"

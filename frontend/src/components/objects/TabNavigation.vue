@@ -90,18 +90,18 @@ export default {
 
 <style scoped>
 .nav-link {
-  color: #475962;
+  color: var(--silaeder-caption);
   font-weight: 500;
   white-space: nowrap;
 }
 
 .nav-link:hover {
-  color: var(--silaeder-primary-dark);
+  color: var(--bs-link-hover-color);
   background: var(--silaeder-primary-soft);
 }
 
 .nav-link.active {
-  color: var(--silaeder-primary-dark);
+  color: var(--bs-link-hover-color);
   font-weight: 600;
   background: var(--silaeder-primary-soft);
 }
@@ -130,7 +130,7 @@ export default {
     width: 2rem;
     content: "";
     pointer-events: none;
-    background: linear-gradient(90deg, rgba(244, 247, 249, 0), var(--silaeder-page-bg));
+    background: linear-gradient(90deg, transparent, var(--silaeder-page-bg));
   }
 
   .object-tabs {

@@ -109,14 +109,14 @@ export default {
 }
 
 .submission-card:hover {
-    border-color: #bfd2dc;
+    border-color: var(--silaeder-hover-border);
     box-shadow: var(--silaeder-shadow);
     transform: translateY(-1px);
 }
 
 .submission-card:focus-within {
-    border-color: var(--silaeder-primary);
-    box-shadow: 0 0 0 0.2rem rgb(57 118 152 / 18%);
+    border-color: var(--silaeder-focus-border);
+    box-shadow: 0 0 0 0.2rem var(--silaeder-focus-ring);
 }
 
 .submission-card-heading {

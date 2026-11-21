@@ -131,10 +131,6 @@ export default {
     background: var(--silaeder-surface);
 }
 
-.comments-panel .form-control {
-    background: #fff;
-}
-
 @media (max-width: 991.98px) {
     .comments-panel {
         position: static;

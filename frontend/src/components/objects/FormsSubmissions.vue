@@ -324,20 +324,20 @@ export default {
 }
 
 .category-group-pill:hover {
-  color: var(--silaeder-primary-dark);
+  color: var(--bs-link-hover-color);
   background: var(--silaeder-primary-soft);
 }
 
 .category-group-pill.active {
-  color: var(--silaeder-primary-dark);
-  border-color: #bfd2dc;
+  color: var(--bs-link-hover-color);
+  border-color: var(--silaeder-hover-border);
   background: var(--silaeder-primary-soft);
   font-weight: 600;
 }
 
 .category-group-pill:focus-visible {
   outline: 0;
-  box-shadow: 0 0 0 0.2rem rgb(57 118 152 / 18%);
+  box-shadow: 0 0 0 0.2rem var(--silaeder-focus-ring);
 }
 
 .category-group-count {

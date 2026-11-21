@@ -33,12 +33,12 @@ const id = useId();
     cursor: pointer;
 }
 .show-hidden-control.is-active {
-    color: var(--silaeder-primary-dark);
+    color: var(--bs-link-hover-color);
     background: var(--silaeder-primary-soft);
     border-color: var(--silaeder-primary);
 }
 .show-hidden-control:focus-within {
-    outline: 2px solid var(--silaeder-primary);
+    outline: 2px solid var(--silaeder-focus-border);
     outline-offset: 2px;
 }
 </style>

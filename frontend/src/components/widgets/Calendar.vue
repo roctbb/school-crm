@@ -32,7 +32,7 @@
         <div v-if="expanded" class="row justify-content-center">
             <div class="col-12 table-responsive">
                 <table class="table table-bordered text-center align-middle mb-0">
-                    <thead class="table-light">
+                    <thead>
                     <tr>
                         <th
                             v-for="(day, i) in weekDays"
@@ -304,7 +304,7 @@ export default {
     width: 100%;
     margin-top: 0.2rem;
     padding: 0.15rem 0.3rem;
-    color: var(--silaeder-primary-dark);
+    color: var(--bs-link-hover-color);
     font-size: 0.75rem;
     line-height: 1.25;
     text-align: left;
@@ -320,7 +320,7 @@ export default {
 
 .event-item:focus-visible {
     outline: 0;
-    box-shadow: 0 0 0 0.15rem rgb(57 118 152 / 22%);
+    box-shadow: 0 0 0 0.15rem var(--silaeder-focus-ring);
 }
 
 .event-item i {
@@ -333,8 +333,8 @@ export default {
 }
 
 .event-item--birthday {
-    color: #236647;
-    background: #e7f4ed;
+    color: var(--bs-success-text-emphasis);
+    background: var(--bs-success-bg-subtle);
 }
 
 .fw-bold {

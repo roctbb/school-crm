@@ -378,7 +378,7 @@ export default {
     letter-spacing: 0.015em;
     white-space: nowrap;
     border-bottom-width: 1px;
-    background: #f8fafb;
+    background: var(--silaeder-surface-subtle);
 }
 
 .object-table tbody td {
@@ -397,11 +397,11 @@ export default {
 }
 
 .object-table tbody tr.table-warning > * {
-    --bs-table-bg-state: #fff7da;
+    --bs-table-bg-state: var(--silaeder-table-warning);
 }
 
 .object-table a:not(.btn) {
-    color: var(--silaeder-primary-dark);
+    color: var(--bs-link-hover-color);
 }
 
 .relation-remove-button {
@@ -426,13 +426,13 @@ export default {
 }
 
 .table-sortable:hover {
-    color: var(--silaeder-primary-dark);
+    color: var(--bs-link-hover-color);
     background: var(--silaeder-primary-soft);
 }
 
 .table-sortable:focus-visible {
     outline: 0;
-    box-shadow: inset 0 0 0 2px rgb(57 118 152 / 22%);
+    box-shadow: inset 0 0 0 2px var(--silaeder-focus-ring);
 }
 
 @media (max-width: 575.98px) {

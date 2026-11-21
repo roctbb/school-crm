@@ -79,7 +79,7 @@
                                 <h5 class="mb-3">Ответы</h5>
                                 <div class="table-responsive">
                                 <table class="table table-sm table-hover align-middle">
-                                    <thead class="table-light">
+                                    <thead>
                                     <tr>
                                         <th style="width: 30%">Название поля</th>
                                         <th>Ответ</th>

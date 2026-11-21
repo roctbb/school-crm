@@ -108,7 +108,7 @@ export default {
 
 .session-period {
   padding: 0.2rem 0.5rem;
-  color: var(--silaeder-primary-dark);
+  color: var(--bs-link-hover-color);
   font-size: 0.75rem;
   font-weight: 600;
   border-radius: 999px;

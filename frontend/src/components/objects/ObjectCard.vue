@@ -56,7 +56,7 @@
         </div>
 
         <!-- Нижняя часть карточки -->
-        <div v-if="hasFooterActions" class="card-footer bg-white border-0">
+        <div v-if="hasFooterActions" class="card-footer border-0">
             <a
                 v-if="photoUrl && !photoFailed"
                 :href="photoUrl"
@@ -205,7 +205,7 @@ export default {
 <style scoped>
 
 .hover-card:hover {
-    border-color: #bfd2dc;
+    border-color: var(--silaeder-hover-border);
     box-shadow: var(--silaeder-shadow);
     transform: translateY(-2px);
 }
@@ -217,8 +217,8 @@ export default {
 }
 
 .hover-card:focus-within {
-    border-color: var(--silaeder-primary);
-    box-shadow: 0 0 0 0.2rem rgb(57 118 152 / 18%);
+    border-color: var(--silaeder-focus-border);
+    box-shadow: 0 0 0 0.2rem var(--silaeder-focus-ring);
 }
 
 .card-title-link {
@@ -227,7 +227,7 @@ export default {
 }
 
 .card-title-link:hover {
-    color: var(--silaeder-primary-dark);
+    color: var(--bs-link-hover-color);
 }
 
 .object-card-img {
@@ -250,7 +250,7 @@ export default {
 .image-placeholder {
     width: 100%;
     height: 180px;
-    background-color: #f8f9fa;
+    background-color: var(--silaeder-surface-subtle);
     border-top-left-radius: 0.25rem;
     border-top-right-radius: 0.25rem;
     text-align: center;

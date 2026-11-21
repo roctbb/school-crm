@@ -23,24 +23,37 @@ $link-hover-color: #28556e;
 $link-decoration: none;
 $link-hover-decoration: underline;
 
+$body-bg-dark: #121b23;
+$body-color-dark: #e1eaf0;
+$body-secondary-color-dark: #acbeca;
+$body-secondary-bg-dark: #273844;
+$body-tertiary-bg-dark: #22313e;
+$border-color-dark: #364956;
+$headings-color-dark: #eef5f8;
+$link-color-dark: #91c6e3;
+$link-hover-color-dark: #b6def4;
+$primary-text-emphasis-dark: $link-color-dark;
+
 $border-radius: .5rem;
 $border-radius-sm: .4rem;
 $border-radius-lg: .75rem;
 $box-shadow-sm: 0 .125rem .5rem rgba(38, 52, 61, .07);
 $box-shadow: 0 .4rem 1.4rem rgba(38, 52, 61, .10);
 
-$card-border-color: $border-color;
+$card-border-color: var(--bs-border-color);
 $card-border-radius: $border-radius-lg;
-$card-bg: #fff;
-$card-cap-bg: #fff;
-$card-cap-color: #334650;
+$card-bg: var(--silaeder-surface);
+$card-cap-bg: var(--silaeder-surface);
+$card-cap-color: var(--silaeder-caption);
 $card-box-shadow: $box-shadow-sm;
 
-$input-bg: #fff;
-$input-disabled-bg: #eef2f4;
-$input-border-color: #cbd7dd;
-$input-focus-border-color: rgba($primary, .68);
-$input-focus-box-shadow: 0 0 0 .22rem rgba($primary, .16);
+$input-bg: var(--silaeder-surface);
+$input-disabled-bg: var(--silaeder-disabled-bg);
+$input-border-color: var(--silaeder-control-border);
+$input-focus-border-color: var(--silaeder-focus-border);
+$input-focus-box-shadow: 0 0 0 .22rem var(--silaeder-focus-ring);
+$input-group-addon-bg: var(--silaeder-surface);
+$form-check-input-border: var(--bs-border-width) solid var(--silaeder-control-border);
 $form-label-font-weight: 500;
 $focus-ring-color: rgba($primary, .22);
 $focus-ring-opacity: 1;
@@ -50,34 +63,72 @@ $btn-border-radius-sm: .4rem;
 $btn-font-weight: 500;
 $btn-focus-box-shadow: 0 0 0 .22rem rgba($primary, .18);
 
-$dropdown-border-color: $border-color;
+$dropdown-border-color: var(--bs-border-color);
 $dropdown-border-radius: $border-radius-lg;
 $dropdown-box-shadow: $box-shadow;
 $dropdown-padding-y: .45rem;
 $dropdown-item-padding-y: .48rem;
 
-$list-group-border-color: $border-color;
 $list-group-border-radius: $border-radius-lg;
 $list-group-active-bg: $primary;
 $list-group-active-border-color: $primary;
 
-$nav-tabs-border-color: $border-color;
-$nav-tabs-link-active-color: $primary;
-$nav-tabs-link-active-bg: #fff;
-$nav-tabs-link-active-border-color: $border-color $border-color #fff;
+$nav-tabs-link-active-color: var(--bs-link-color);
+$nav-tabs-link-active-bg: var(--silaeder-surface);
 
-$pagination-color: $primary;
-$pagination-hover-color: #28556e;
-$pagination-hover-bg: #e8f1f5;
-$pagination-focus-color: #28556e;
-$pagination-focus-bg: #e8f1f5;
-$pagination-focus-box-shadow: 0 0 0 0.25rem rgba($primary, 0.2);
+$pagination-hover-bg: var(--silaeder-primary-soft);
+$pagination-focus-bg: var(--silaeder-primary-soft);
+$pagination-focus-box-shadow: 0 0 0 0.25rem var(--silaeder-focus-ring);
 $pagination-active-bg: $primary;
 $pagination-active-border-color: $primary;
 
-$dropdown-link-hover-color: #28556e;
-$dropdown-link-hover-bg: #e8f1f5;
+$dropdown-link-hover-color: var(--bs-link-hover-color);
+$dropdown-link-hover-bg: var(--silaeder-primary-soft);
 $dropdown-link-active-color: #fff;
 $dropdown-link-active-bg: $primary;
 
 @import "bootstrap/scss/bootstrap";
+
+@include color-mode(dark) {
+  .dropdown-menu {
+    --bs-dropdown-bg: var(--silaeder-surface);
+  }
+
+  .list-group {
+    --bs-list-group-bg: var(--silaeder-surface);
+  }
+
+  .pagination {
+    --bs-pagination-bg: var(--silaeder-surface);
+  }
+
+  @each $name in primary, secondary, success, danger {
+    .text-#{$name} {
+      color: var(--bs-#{$name}-text-emphasis) !important;
+    }
+  }
+
+  @each $name, $color in (
+    primary: $primary-text-emphasis-dark,
+    secondary: $body-secondary-color-dark,
+    danger: $danger-text-emphasis-dark,
+    dark: $body-secondary-color-dark
+  ) {
+    .btn-outline-#{$name} {
+      @include button-outline-variant($color);
+    }
+  }
+
+  .text-bg-light {
+    color: var(--bs-body-color) !important;
+    background-color: var(--bs-tertiary-bg) !important;
+  }
+
+  .alert-light {
+    --bs-alert-color: var(--bs-body-color);
+    --bs-alert-bg: var(--silaeder-surface);
+    --bs-alert-border-color: var(--bs-border-color);
+  }
+
+  @include table-variant("warning", $warning-bg-subtle-dark);
+}

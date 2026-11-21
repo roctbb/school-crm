@@ -14,7 +14,7 @@
                     <div class="list-group sticky-lg-top category-list">
                         <div class="list-group-item p-2">
                             <div class="input-group input-group-sm">
-                                <span class="input-group-text bg-white text-muted"><i class="bi bi-search"></i></span>
+                                <span class="input-group-text text-muted"><i class="bi bi-search"></i></span>
                                 <input v-model="listSearch" class="form-control" type="search" placeholder="Найти категорию…" aria-label="Поиск категорий форм" />
                             </div>
                         </div>

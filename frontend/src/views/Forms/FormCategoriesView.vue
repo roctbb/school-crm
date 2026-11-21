@@ -7,7 +7,7 @@
 
         <div class="page-toolbar">
             <div class="input-group input-group-sm toolbar-search flex-grow-1">
-                <span class="input-group-text bg-white text-muted" aria-hidden="true">
+                <span class="input-group-text text-muted" aria-hidden="true">
                     <i class="bi bi-search"></i>
                 </span>
                 <input

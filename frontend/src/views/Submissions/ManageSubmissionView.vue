@@ -58,6 +58,7 @@
                             v-else-if="field.type === 'date'"
                             :id="'field_'+idx"
                             v-model="field.answer"
+                            :dark="isDarkTheme"
                             :enable-time-picker="false"
                             :text-input="true"
                             model-type="format"
@@ -72,6 +73,7 @@
                             v-else-if="field.type === 'datetime'"
                             :id="'field_'+idx"
                             v-model="field.answer"
+                            :dark="isDarkTheme"
                             :enable-time-picker="true"
                             :text-input="true"
                             model-type="format"
@@ -139,7 +141,7 @@
                         <div class="accordion-item">
                             <h5 class="accordion-header" id="headingFilter">
                                 <button
-                                    class="accordion-button collapsed p-2 bg-light"
+                                    class="accordion-button collapsed p-2 bg-body-tertiary"
                                     type="button"
                                     data-bs-toggle="collapse"
                                     data-bs-target="#collapseFilter"
@@ -197,9 +199,13 @@ import {hasTeacherAccess} from "@/utils/access.js";
 import FileUploadField from "@/components/common/FileUploadField.vue";
 import PageHeader from "@/components/common/PageHeader.vue";
 import unsavedChangesMixin from "@/mixins/unsavedChangesMixin.js";
+import {isDarkTheme} from "@/services/theme.js";
 
 export default {
     name: "ManageSubmissionView",
+    setup() {
+        return {isDarkTheme};
+    },
     components: {FileUploadField, ChildrenFilterEditor, BaseLayout, Loading, PageHeader, VueDatePicker},
     mixins: [unsavedChangesMixin],
     props: {

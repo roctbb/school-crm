@@ -38,7 +38,7 @@ export default {
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: rgb(241 245 248 / 82%);
+  background: var(--silaeder-overlay);
   backdrop-filter: blur(2px);
 }
 
@@ -52,7 +52,7 @@ export default {
   background: var(--bs-body-bg);
   border: 1px solid var(--bs-border-color-translucent);
   border-radius: var(--bs-border-radius-lg);
-  box-shadow: var(--silaeder-shadow-md);
+  box-shadow: var(--silaeder-shadow);
 }
 
 .global-loading-fade-enter-active,

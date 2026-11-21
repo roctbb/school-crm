@@ -13,7 +13,7 @@
                     <div class="list-group sticky-lg-top type-list">
                         <div class="list-group-item p-2">
                             <div class="input-group input-group-sm">
-                                <span class="input-group-text bg-white text-muted"><i class="bi bi-search"></i></span>
+                                <span class="input-group-text text-muted"><i class="bi bi-search"></i></span>
                                 <input v-model="listSearch" class="form-control" type="search" placeholder="Найти тип…" aria-label="Поиск типов сущностей" />
                             </div>
                         </div>
@@ -656,10 +656,10 @@ export default {
 .orphan-warning {
     flex-basis: 100%;
     padding: 0.55rem 0.7rem;
-    color: #685718;
-    border: 1px solid #eadb9a;
+    color: var(--bs-warning-text-emphasis);
+    border: 1px solid var(--bs-warning-border-subtle);
     border-radius: 0.5rem;
-    background: #fff9df;
+    background: var(--bs-warning-bg-subtle);
 }
 
 .drag-handle {

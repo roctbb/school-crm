@@ -80,10 +80,11 @@
                         class="btn btn-user-menu dropdown-toggle"
                         type="button"
                         id="userMenuButton"
+                        ref="userMenuButton"
                         data-bs-toggle="dropdown"
                         aria-expanded="false"
                     >
-                        <i class="bi bi-person-circle me-1"></i>
+                        <i class="bi bi-person-circle me-1" aria-hidden="true"></i>
                         <span class="user-name">{{ profile.name }}</span>
                     </button>
 
@@ -154,6 +155,21 @@
                                 <i class="bi bi-bell me-2"></i>Уведомления
                             </router-link>
                         </li>
+                        <li><hr class="dropdown-divider" /></li>
+                        <li><h6 class="dropdown-header">Тема оформления</h6></li>
+                        <li v-for="option in themeOptions" :key="option.value">
+                            <button
+                                class="dropdown-item d-flex align-items-center"
+                                type="button"
+                                :aria-pressed="themePreference === option.value"
+                                @click="changeTheme(option.value)"
+                            >
+                                <i :class="option.icon" class="bi me-2" aria-hidden="true"></i>
+                                {{ option.label }}
+                                <i v-if="themePreference === option.value" class="bi bi-check-lg ms-auto ps-2" aria-hidden="true"></i>
+                            </button>
+                        </li>
+                        <li><hr class="dropdown-divider" /></li>
                         <li>
                             <button
                                 class="dropdown-item"
@@ -174,15 +190,29 @@
 import { mapState, mapActions } from "pinia";
 import useMainStore from "@/stores/mainStore.js";
 import { hasAdminAccess } from "@/utils/access.js";
+import {setThemePreference, themePreference} from '@/services/theme.js';
+
+const themeOptions = [
+    {value: 'system', label: 'Как в системе', icon: 'bi-circle-half'},
+    {value: 'light', label: 'Светлая', icon: 'bi-sun'},
+    {value: 'dark', label: 'Тёмная', icon: 'bi-moon-stars'},
+];
 
 export default {
     name: "Navbar",
+    setup() {
+        return {themeOptions, themePreference};
+    },
     computed: {
         ...mapState(useMainStore, ["profile"]),
     },
     methods: {
         hasAdminAccess,
         ...mapActions(useMainStore, ["logout"]),
+        changeTheme(value) {
+            setThemePreference(value);
+            this.$refs.userMenuButton.focus({preventScroll: true});
+        },
         async handleLogout() {
             await this.logout();
             this.$router.push("/login");
@@ -193,7 +223,7 @@ export default {
 
 <style scoped>
 .bg-brand {
-    background-color: #397698;
+    background-color: var(--silaeder-navbar-bg);
 }
 
 .navbar {
@@ -255,8 +285,15 @@ export default {
     border-color: rgba(255, 255, 255, 0.25);
 }
 
+.dropdown-menu {
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+}
+
 @media (max-width: 991.98px) {
     .navbar-collapse {
+        max-height: calc(100dvh - 4rem);
+        overflow-y: auto;
         padding-top: 0.75rem;
         padding-bottom: 0.25rem;
     }
@@ -273,6 +310,7 @@ export default {
 
     .dropdown-menu-end {
         width: 100%;
+        max-height: none;
     }
 }
 </style>
