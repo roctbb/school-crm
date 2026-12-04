@@ -17,11 +17,15 @@ def app():
     db.drop_all()
     db.create_all()
 
-    yield app
-
-    db.session.remove()
-    db.drop_all()
-    context.pop()
+    try:
+        yield app
+    finally:
+        db.session.remove()
+        try:
+            db.drop_all()
+        finally:
+            db.engine.dispose()
+            context.pop()
 
 
 @pytest.fixture

@@ -23,6 +23,28 @@ def records(db_session):
     return visible, hidden
 
 
+@pytest.mark.parametrize('path', ['/api/objects', '/api/objects/students'])
+def test_lists_do_not_load_backups_of_cards_or_related_objects(client, db_session, records, path):
+    from sqlalchemy import event
+    _, headers = auth(db_session, 'admin')
+    for obj in records:
+        obj.backup = {'attributes': {'large': 'x' * 1024 * 1024}}
+    db_session.commit()
+    db_session.expire_all()
+    statements = []
+    engine = db_session.get_bind()
+    def capture(conn, cursor, statement, parameters, context, executemany):
+        statements.append(statement)
+    event.listen(engine, 'before_cursor_execute', capture)
+    try:
+        result = client.get(path + '?include_hidden=true', headers=headers)
+    finally:
+        event.remove(engine, 'before_cursor_execute', capture)
+    assert result.status_code == 200
+    assert len(result.json) == 2
+    assert all('backup' not in statement.lower() for statement in statements)
+
+
 @pytest.mark.parametrize('role', ['admin', 'teacher', 'student'])
 @pytest.mark.parametrize('path', ['/api/objects', '/api/objects/students'])
 def test_lists_hide_records_and_relationships_by_default(client, db_session, records, role, path):

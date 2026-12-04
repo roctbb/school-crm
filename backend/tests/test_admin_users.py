@@ -29,6 +29,7 @@ def test_admin_lists_users_with_identity_object(client, db_session):
         'id': student_object.id,
         'name': student_object.name,
         'type': object_type.code,
+        'is_hidden': False,
     }
     assert 'reset_token' not in presented_student
 

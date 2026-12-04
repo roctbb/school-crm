@@ -1,6 +1,6 @@
 import logging
 
-from sqlalchemy.orm import subqueryload, selectinload
+from sqlalchemy.orm import defer, subqueryload, selectinload
 
 from application import Comment
 from application.methods import has_admin_access
@@ -75,14 +75,20 @@ def get_available_objects_by_type_code(type_code, include_hidden=False):
     query = Object.query.filter_by(type_id=object_type.id, deleted_at=None)
     if not include_hidden:
         query = query.filter(Object.is_hidden.is_(False))
-    result = query.options(selectinload(Object.type),
-                                                                                     selectinload(Object.parents),
-                                                                                     selectinload(Object.children),
-                                                                                     selectinload(Object.owners),
-                                                                                     selectinload(Object.identity_user),
-                                                                                     selectinload(
-                                                                                         Object.comments)).all()
-    return result
+    return query.options(*object_list_options()).all()
+
+
+def object_list_options():
+    # Neither a card nor its relationship summaries use the previous revision.
+    return (
+        defer(Object.backup),
+        selectinload(Object.type),
+        selectinload(Object.parents).defer(Object.backup),
+        selectinload(Object.children).defer(Object.backup),
+        selectinload(Object.owners),
+        selectinload(Object.identity_user),
+        selectinload(Object.comments),
+    )
 
 
 def get_available_objects(include_hidden=False):
@@ -91,12 +97,7 @@ def get_available_objects(include_hidden=False):
     query = Object.query.filter_by(deleted_at=None)
     if not include_hidden:
         query = query.filter(Object.is_hidden.is_(False))
-    result = query.options(selectinload(Object.type), selectinload(Object.parents),
-                                                             selectinload(Object.children),
-                                                             selectinload(Object.owners),
-                                                             selectinload(Object.identity_user),
-                                                             selectinload(
-                                                                 Object.comments)).all()
+    result = query.options(*object_list_options()).all()
     logging.log(
         logging.INFO, "End query!!!")
 
